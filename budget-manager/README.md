@@ -66,7 +66,7 @@ See `INTERPRETATION.md`.
 
 ### Submitted version
 
-Commit: `<paste the output of: git rev-parse HEAD>`
+Commit: 584e33fd40bca771934faa25e9cccd3928b25acd
 
 ## Example (Release 1)
 
