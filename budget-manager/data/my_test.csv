@@ -1,0 +1,3 @@
+id,date,kind,category,amount,currency
+T001,2026-09-01,expense,investment,25.00,EUR
+T002,2026-09-02,expense,education,40.00,EUR

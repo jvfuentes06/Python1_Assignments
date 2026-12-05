@@ -1,0 +1,9 @@
+currency,category,total_expenses,share_of_expenses_pct,denominator_total_expenses
+EUR,rent,1700.0,77.1,2205.0
+EUR,food,195.1,8.85,2205.0
+EUR,utilities,135.0,6.12,2205.0
+EUR,leisure,85.0,3.85,2205.0
+EUR,health,55.0,2.49,2205.0
+EUR,transport,34.9,1.58,2205.0
+USD,food,60.0,63.16,95.0
+USD,leisure,35.0,36.84,95.0

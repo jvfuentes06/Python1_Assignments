@@ -1,0 +1,6 @@
+date,kind,category,amount,currency
+2026-09-01,income,salary,2100.00,EUR
+2026-09-02,expense,rent,850.00,EUR
+2026-09-03,expense,food,18.50,EUR
+2026-09-04,expense,transport,2.40,EUR
+2026-09-05,expense,leisure,35,USD

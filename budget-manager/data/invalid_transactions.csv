@@ -1,0 +1,10 @@
+date,kind,category,amount,currency
+2026-09-01,expense,food,12.00,EUR
+2026-09-02,expense,food,-5,EUR
+2026-09-03,expense,pets,20.00,EUR
+2026-13-40,expense,food,9.99,EUR
+2026-09-05,spend,food,9.99,EUR
+2026-09-06,expense,food,abc,EUR
+2026-09-07,expense,food,10.505,EUR
+2026-09-08,expense,food,,EUR
+2026-09-09,expense,food,5.00,JPY

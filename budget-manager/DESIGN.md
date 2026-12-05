@@ -1,0 +1,9 @@
+# Design Rationale
+
+I split the program into storage, service and CLI layers, and put every validation rule in a single module that runs only at the boundaries (CLI input, CSV import, and loading the JSON file). The service never prints and never touches files, so the business rules (balances, undo, all-or-nothing import) can be tested with plain Python objects, and the CLI contains no logic beyond parsing and printing. One business interpretation I fixed explicitly: amounts are always positive and the `kind` field carries the direction, so a negative amount is an input error rather than something to silently flip. Summaries are computed per currency because adding euros to dollars would produce a meaningless number. For persistence, every save writes a temporary file and atomically replaces the data file, so a crash leaves either the old or the new state on disk, which is what makes `undo` safe across a restart.
+
+## Release 2 decisions
+
+**Cleaning decision.** pandas is told to read every column as text (`dtype=str, keep_default_na=False`), so it never guesses: `abc` stays `abc` and is reported instead of silently becoming NaN, and an empty currency is an error rather than a default EUR. Invalid rows are excluded from the analysis and listed with their CSV line number and every reason; the input file is never edited. For duplicate IDs I exclude *all* copies, because the data cannot tell me which copy is correct, and I report the rows involved.
+
+**Architectural choice.** All pandas work lives in one module, `analysis.py`, whose functions take and return DataFrames and never print; `cli.py` only parses arguments and prints. Single-value rules (date, amount, ...) are reused from `validation.py`, so Release 1 and Release 2 cannot disagree about what is valid. Release 2 reads CSV; Release 1's JSON is bridged by a `to-csv` adapter instead of a second JSON loader.
